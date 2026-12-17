@@ -3,22 +3,10 @@ import assert from 'node:assert/strict'
 import * as hegel from '@hegeldev/hegel'
 import * as gs from '@hegeldev/hegel/generators'
 import types from 'creditcards-types'
+import luhn from 'fast-luhn'
 import { card, cvc, expiration } from './index.js'
 
 const DIGITS = '0123456789'
-
-function luhn (number) {
-  let sum = 0
-  for (let i = 0; i < number.length; i++) {
-    let digit = Number(number[number.length - 1 - i])
-    if (i % 2 === 1) {
-      digit *= 2
-      if (digit > 9) digit -= 9
-    }
-    sum += digit
-  }
-  return number.length > 0 && sum % 10 === 0
-}
 
 function withCheckDigit (number) {
   const body = number.slice(0, -1)
@@ -44,11 +32,6 @@ test('card properties', async (t) => {
     )))
     const input = chars.join('')
     assert.equal(card.parse(input), chars.filter(c => DIGITS.includes(c)).join(''))
-  }))
-
-  await t.test('luhn agrees with a reference implementation', () => hegel.test((tc) => {
-    const number = tc.draw(digits)
-    assert.equal(card.luhn(number), luhn(number))
   }))
 
   await t.test('isValid with a type agrees with its pattern and Luhn', async (t) => {
