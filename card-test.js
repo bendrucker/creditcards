@@ -18,6 +18,7 @@ test('card', async (t) => {
     assert.equal(card.format('5'), '5', 'no match')
     assert.equal(card.format('4242424242424242'), '4242 4242 4242 4242', 'visa')
     assert.equal(card.format('4242424242424242', '-'), '4242-4242-4242-4242', 'separator')
+    assert.equal(card.format('4242424242424242', ''), '4242424242424242', 'empty separator')
     assert.equal(card.format('6004000000000000006'), '6004 0000 0000 0000 006', 'maestro with forbrugsforeningen eager prefix')
     assert.equal(card.format('6122409240158618160'), '6122 4092 4015 8618 160', 'maestro without eager match')
   })
