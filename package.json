@@ -30,6 +30,7 @@
   "homepage": "https://github.com/bendrucker/creditcards",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@hegeldev/hegel": "^0.6.7",
     "eslint": "^10.5.0",
     "globals": "^17.6.0",
     "tsd": "^0.33.0",

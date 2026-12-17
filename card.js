@@ -21,9 +21,9 @@ function Card (data) {
   }
 
   function formatCard (number, separator) {
-    const type = getType(number, true)
+    const type = getType(number) || getType(number, true)
     if (!type) return number
-    return type.group(number).join(separator || ' ')
+    return type.group(number).join(separator ?? ' ')
   }
 
   function cardType (number, eager) {
