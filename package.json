@@ -1,6 +1,6 @@
 {
   "name": "creditcards",
-  "version": "6.0.2",
+  "version": "6.0.3",
   "description": "Utility methods for formatting and validating credit cards",
   "type": "module",
   "exports": {
@@ -37,7 +37,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "creditcards-types": "^5.0.0",
+    "creditcards-types": "^5.1.0",
     "fast-luhn": "^2.0.0",
     "is-valid-month": "^1.0.0",
     "parse-int": "^1.0.3",
